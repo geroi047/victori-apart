@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VICTORI APART — договор найма</title>
+<style>
+:root{--dark:#1c1f26;--gold:#c9a25e;--bg:#f4f2ee;--txt:#26282d;--line:#e3ded4;--ok:#2e7d43;--bad:#b3352c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PT Sans",Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:16px;line-height:1.55}
+#topbar{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;padding:12px 16px 10px}
+.brand{font-weight:700;letter-spacing:.14em;color:var(--gold);font-size:15px}
+.sub{font-size:13px;color:#bfc3cc;margin-top:2px}
+#bar{height:3px;background:#3a3f4b;border-radius:2px;margin-top:8px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .15s}
+main{max-width:760px;margin:0 auto;padding:18px 16px 30px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 20px}
+.doc h1{font-size:20px;margin-bottom:4px}
+.doc h2{font-size:16px;margin:20px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.doc p{margin:6px 0}
+.doc ol{margin:6px 0 6px 20px}
+.doc li{margin:4px 0}
+.meta{font-size:13px;color:#6c6f77;margin-bottom:14px}
+.tblwrap{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f6f3ec}
+.parties{background:#f6f3ec;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0}
+.sigrow{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px;font-size:14px}
+.stamp{margin-top:24px;border:2px solid var(--ok);border-radius:8px;padding:12px 14px;background:#f0f7f2;font-size:13px}
+.stamp b{display:block;color:var(--ok);letter-spacing:.06em;margin-bottom:6px}
+.panel{max-width:760px;margin:18px auto;padding:0 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{font-size:16px;margin-bottom:10px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:0;background:var(--dark);color:#fff;padding:11px 18px;font-weight:600}
+button:hover:not(:disabled){background:#33394a}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.gold{background:var(--gold);color:#2a2413}
+button.gold:hover:not(:disabled){background:#d9b475}
+input{font:inherit;width:100%;padding:10px 12px;border:1px solid #c9c4b8;border-radius:8px;margin:6px 0 10px;background:#fff}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+label{font-size:14px;color:#4c4f57;display:block;margin-top:8px}
+.hint{font-size:13px;color:#6c6f77;margin-top:4px}
+.st{margin-bottom:6px}
+.msg{font-size:14px;margin-top:8px}
+.msg.bad{color:var(--bad)}
+.okline{color:var(--ok);font-weight:700}
+small.code{font-size:12px;color:#6c6f77;word-break:break-all}
+.row{display:flex;gap:10px;align-items:center}
+.row input{margin:6px 0 4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{background:#2b3040;border-radius:20px;padding:4px 12px;font-size:12.5px;color:#e8e9ee}
+.chip b{color:var(--gold)}
+#errbig{max-width:760px;margin:40px auto;padding:0 16px}
+.errcard{background:#fdf1f0;border:1px solid #e8b8b4;border-radius:10px;padding:18px}
+@media print{#topbar,.panel{display:none}body{background:#fff}.doc{border:0;padding:0}}
+</style></head>
+<body>
+<div id="topbar"><div class="brand">VICTORI APART</div><div class="sub">Договор найма жилого помещения — прочитайте и подпишите</div><div id="bar"><i></i></div></div>
+<main id="main"></main>
+<div id="errbig" hidden><div class="errcard"><b>Ссылка повреждена или неполная.</b><p style="margin-top:6px">Запросите у хоста новую ссылку на договор.</p></div></div>
+<section id="sign" class="panel" hidden><div class="card">
+<h3>Подписание договора</h3>
+<p id="gate" class="hint">Прокрутите договор до конца — кнопка подписания станет активной.</p>
+<button id="btnSign" disabled>Подписать договор</button>
+<div id="steps" hidden>
+  <div class="st" id="s1"><label>Введите ваше ФИО как в договоре</label><input id="fio" autocomplete="name"><button id="next1">Далее</button></div>
+  <div class="st" id="s2" hidden><label>Введите последние 4 цифры вашего телефона (номер, указанный при бронировании)</label><input id="ph" inputmode="numeric" maxlength="4"><button id="next2">Далее</button></div>
+  <div class="st" id="s3" hidden><label>Код подписания из SMS от хоста</label><input id="code" inputmode="numeric" maxlength="8" autocomplete="one-time-code"><button id="next3" class="gold">Подписать кодом</button><div id="tries" class="hint">Попыток: 3</div></div>
+</div>
+<div id="err" class="msg bad" hidden></div>
+<div id="done" hidden><p class="okline">Договор подписан простой электронной подписью. Штамп добавлен в конец документа.</p><p class="hint" style="margin:8px 0">Скачайте «Лист подписания» и отправьте его хосту — это подтверждение подписи.</p><button id="dl" class="gold">Скачать лист подписания</button></div>
+</div></section>
+<script>
+(function(){
+"use strict";
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function rr(x,n){return (x>>>n)|(x<<(32-n));}
+function sha256Bytes(bytes){
+ var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+ var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+ var l=bytes.length,bitLen=l*8,withOne=bytes.slice();
+ withOne.push(0x80);
+ while(withOne.length%64!==56)withOne.push(0);
+ var hi=Math.floor(bitLen/4294967296),lo=bitLen>>>0,i;
+ for(i=0;i<4;i++)withOne.push((hi>>>(24-8*i))&255);
+ for(i=0;i<4;i++)withOne.push((lo>>>(24-8*i))&255);
+ for(var off=0;off<withOne.length;off+=64){
+  var w=new Array(64);
+  for(i=0;i<16;i++)w[i]=(withOne[off+4*i]<<24)|(withOne[off+4*i+1]<<16)|(withOne[off+4*i+2]<<8)|(withOne[off+4*i+3]);
+  for(i=16;i<64;i++){var s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3),s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0;}
+  var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+  for(i=0;i<64;i++){var S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])|0,S0=rr(a,2)^rr(a,13)^rr(a,22),maj=(a&b)^(a&c)^(b&c),t2=(S0+maj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;}
+  H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+ }
+ var out="";for(i=0;i<8;i++)out+=("00000000"+((H[i]>>>0).toString(16))).slice(-8);
+ return out;
+}
+function sha256hex(s){var b=new TextEncoder().encode(s),arr=[],i;for(i=0;i<b.length;i++)arr.push(b[i]);return sha256Bytes(arr);}
+function b64u(s){var b=new TextEncoder().encode(s),bin="",i;for(i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function du64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bin=atob(s),bytes=new Uint8Array(bin.length),i;for(i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes);}
+function fmtD(s){var p=String(s||"").split("-");return p.length===3?p[2]+"."+p[1]+"."+p[0]:esc(s);}
+function fmtN(n){var v=Number(n);return isFinite(v)?v.toLocaleString("ru-RU"):esc(n);}
+function normFio(s){return String(s||"").replace(/\s+/g," ").trim().toLowerCase();}
+var D=null,read=false,tries=3,signed=false;
+var main=document.getElementById("main");
+var m=location.hash.match(/d=([A-Za-z0-9_\-]+)/);
+if(!m){showBad();return;}
+try{D=JSON.parse(du64(m[1]));}catch(e){showBad();return;}
+if(!D||!D.f||!D.p||!D.ch){showBad();return;}
+function showBad(){document.getElementById("errbig").hidden=false;document.getElementById("sign").hidden=true;}
+function renderDoc(d){
+ var s="";
+ s+='<div class="doc" id="doc">';
+ s+='<h1>Договор найма жилого помещения № '+esc(d.n||"")+'</h1>';
+ s+='<div class="meta">г. Вышний Волочёк • VICTORI APART</div>';
+ s+='<div class="parties"><b>Наймодатель (Хост):</b> '+esc(d.h||"")+', тел. '+esc(d.hp||"")+'<br><b>Наниматель (Гость):</b> '+esc(d.f||"")+', тел. '+esc(d.p||"")+'</div>';
+ s+='<p>Стороны заключили настоящий Договор о нижеследующем.</p>';
+ s+='<h2>1. Предмет договора</h2>';
+ s+='<p>1.1. Наймодатель передаёт Нанимателю за плату во временное пользование жилое помещение: '+esc(d.a||"")+' (далее — «Квартира») для краткосрочного проживания.</p>';
+ s+='<p>1.2. Срок проживания: с '+fmtD(d.ci)+' по '+fmtD(d.co)+'. Количество проживающих — не более '+esc(d.g||"")+' человек.</p>';
+ s+='<p>1.3. Квартира передаётся Нанимателю по Акту приёма-передачи с описью имущества (Приложение № 1 к настоящему Договору).</p>';
+ s+='<h2>2. Стоимость и порядок расчётов</h2>';
+ s+='<p>2.1. Стоимость проживания составляет '+fmtN(d.pn)+' руб. за сутки. Общая стоимость за срок проживания: '+fmtN(d.t)+' руб.</p>';
+ s+='<p>2.2. Обеспечительный платёж (залог) составляет '+fmtN(d.d)+' руб. и возвращается Гостю при выезде при отсутствии ущерба и нарушений Договора.</p>';
+ s+='<h2>3. Правила проживания</h2><ol>';
+ s+='<li>Не курить в Квартире и на балконе (если имеется).</li>';
+ s+='<li>Соблюдать тишину с 23:00 до 08:00.</li>';
+ s+='<li>Не проводить мероприятия, вечеринки; не привлекать дополнительных гостей без согласования с Хостом.</li>';
+ s+='<li>Бережно относиться к имуществу; о поломках и неисправностях сообщать Хосту незамедлительно.</li>';
+ s+='<li>Проживание животных — только по предварительному согласованию с Хостом.</li>';
+ s+='</ol>';
+ s+='<h2>4. Ответственность</h2>';
+ s+='<p>4.1. Гость возмещает ущерб, причинённый имуществу Квартиры, в размере стоимости восстановления либо замены.</p>';
+ s+='<p>4.2. При причинении ущерба или нарушении Правил проживания Хост вправе удержать сумму ущерба из обеспечительного платежа (залога).</p>';
+ s+='<h2>5. Акт приёма-передачи (Приложение № 1)</h2>';
+ s+='<p>5.1. Акт приёма-передачи Квартиры с описью имущества является неотъемлемой частью настоящего Договора.</p>';
+ s+='<p>5.2. Имущество, не указанное в Описи, считается не передававшимся Нанимателю.</p>';
+ s+='<p>5.3. Недостатки имущества фиксируются Гостем при заезде; не заявленные при заезде недостатки Нанимателем не предъявляются.</p>';
+ s+='<p>5.4. При выезде оформляется Акт возврата; ущерб подтверждается Актом возврата с фотофиксацией.</p>';
+ var inv=d.inv||[];
+ if(inv.length){
+  s+='<p>5.5. Опись имущества:</p><div class="tblwrap"><table><thead><tr><th>№</th><th>Наименование</th><th>Состояние при заезде</th><th>Состояние при выезде</th></tr></thead><tbody>';
+  for(var i=0;i<inv.length;i++)s+='<tr><td>'+(i+1)+'</td><td>'+esc(inv[i][0]||"")+'</td><td>'+esc(inv[i][1]||"")+'</td><td></td></tr>';
+  s+='</tbody></table></div>';
+ } else s+='<p>5.5. Опись имущества не заполнена.</p>';
+ s+='<h2>6. Срок действия договора</h2>';
+ s+='<p>6.1. Договор действует с момента его подписания и до '+fmtD(d.co)+' включительно.</p>';
+ s+='<h2>7. Подписание договора простой электронной подписью</h2><ol>';
+ s+='<li>Стороны признают юридическую силу настоящего Договора, подписанного электронной подписью: договор считается заключённым в письменной форме (п. 1 ст. 160, п. 2 ст. 434 ГК РФ).</li>';
+ s+='<li>Подписью Нанимателя признаётся код подтверждения, направленный Хостом по SMS на номер телефона, указанный при бронировании (простая электронная подпись — ст. 2, 6, 9 Федерального закона от 06.04.2011 № 63-ФЗ «Об электронной подписи»).</li>';
+ s+='<li>Ввод кода подтверждения Нанимателем на странице подписания означает ознакомление и полное согласие со всеми условиями Договора.</li>';
+ s+='<li>Наниматель обязуется не передавать код подтверждения третьим лицам и хранить его в тайне (ст. 9 закона № 63-ФЗ). Код является одноразовым.</li>';
+ s+='<li>Факт подписания фиксируется: дата, время, устройство Нанимателя; подтверждением подписания является «Лист подписания» с отпечатком (хэшем) текста Договора, переданный Хосту.</li>';
+ s+='<li>Договор, подписанный в порядке настоящего раздела, имеет равную юридическую силу с договором, подписанным собственноручно.</li>';
+ s+='</ol>';
+ s+='<h2>8. Реквизиты сторон</h2>';
+ s+='<div class="parties"><b>Наймодатель:</b> '+esc(d.h||"")+', тел. '+esc(d.hp||"")+'<br><b>Наниматель:</b> '+esc(d.f||"")+', тел. '+esc(d.p||"")+'</div>';
+ s+='<div class="sigrow"><div>Подпись Наймодателя: __________________<br><span style="color:#6c6f77">'+esc(d.h||"")+'</span></div>';
+ s+='<div>Подпись Нанимателя: проставляется простой электронной подписью при подписании настоящей страницы (раздел 7)</div></div>';
+ s+='</div>';
+ main.innerHTML=s;
+}
+renderDoc(D);
+var docEl=document.getElementById("doc");
+var bar=document.querySelector("#bar i");
+function upd(){
+ var sc=window.scrollY||window.pageYOffset;
+ var max=document.body.scrollHeight-window.innerHeight;
+ var pr=max>0?Math.min(100,sc/max*100):100;
+ bar.style.width=pr+"%";
+ if(!read&&pr>=99){read=true;var b=document.getElementById("btnSign");b.disabled=false;document.getElementById("gate").textContent="Вы дочитали договор. Теперь его можно подписать.";}
+}
+window.addEventListener("scroll",upd);upd();
+document.getElementById("sign").hidden=false;
+var errEl=document.getElementById("err");
+function fail(t){errEl.textContent=t;errEl.hidden=false;}
+document.getElementById("btnSign").addEventListener("click",function(){document.getElementById("steps").hidden=false;this.disabled=true;document.getElementById("s1").hidden=false;document.getElementById("fio").focus();});
+document.getElementById("next1").addEventListener("click",function(){
+ if(normFio(document.getElementById("fio").value)===normFio(D.f)){document.getElementById("s1").hidden=true;document.getElementById("s2").hidden=false;document.getElementById("ph").focus();errEl.hidden=true;}
+ else fail("ФИО не совпадает с указанным в договоре. Введите точно как в брони.");
+});
+document.getElementById("next2").addEventListener("click",function(){
+ var dg=String(document.getElementById("ph").value||"").replace(/\D/g,"");
+ if(dg.length===4&&D.p.replace(/\D/g,"").slice(-4)===dg){document.getElementById("s2").hidden=true;document.getElementById("s3").hidden=false;document.getElementById("code").focus();errEl.hidden=true;}
+ else fail("Цифры не совпадают с номером телефона из брони.");
+});
+document.getElementById("next3").addEventListener("click",function(){
+ if(signed)return;
+ var code=String(document.getElementById("code").value||"").replace(/\s/g,"");
+ if(sha256hex(code+"|"+D.p+"|"+D.f).toLowerCase()===String(D.ch).toLowerCase()){
+  signed=true;document.getElementById("s3").hidden=true;errEl.hidden=true;
+  var now=new Date(),p2=function(x){return (x<10?"0":"")+x;};
+  var ts=now.getFullYear()+"."+p2(now.getMonth()+1)+"."+p2(now.getDate())+" "+p2(now.getHours())+":"+p2(now.getMinutes())+":"+p2(now.getSeconds());
+  var dh=sha256hex(docEl.innerText.replace(/\s+/g," ").trim());
+  var ua=(navigator.userAgent||"").slice(0,80);
+  var stamp='<div class="stamp"><b>ДОКУМЕНТ ПОДПИСАН ПРОСТОЙ ЭЛЕКТРОННОЙ ПОДПИСЬЮ</b><div>Наниматель: '+esc(D.f)+'</div><div>Дата и время: '+ts+'</div><div>Устройство: '+esc(ua)+'</div><div>Отпечаток документа (SHA-256): <small class="code">'+dh+'</small></div><div>Подпись: код подтверждения, направленный по SMS (ст. 2, 6, 9 закона № 63-ФЗ; раздел 7 Договора)</div></div>';
+  docEl.insertAdjacentHTML("beforeend",stamp);
+  document.getElementById("steps").hidden=true;document.getElementById("gate").hidden=true;
+  document.getElementById("done").hidden=false;
+  document.getElementById("dl").addEventListener("click",function(){dlSheet(dh,ts,ua);});
+  document.getElementById("dl").focus();
+ } else {
+  tries--;if(tries<=0){document.getElementById("s3").hidden=true;fail("Код не подошёл трижды. Свяжитесь с хостом: "+D.hp);}
+  else{document.getElementById("tries").textContent="Попыток: "+tries;fail("Код не подошёл. Осталось попыток: "+tries);}
+ }
+});
+function dlSheet(dh,ts,ua){
+ var inv=D.inv||[],rows="";
+ for(var i=0;i<inv.length;i++)rows+="<tr><td>"+(i+1)+"</td><td>"+esc(inv[i][0]||"")+"</td><td>"+esc(inv[i][1]||"")+"</td></tr>";
+ var h='<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Лист подписания '+(D.n||"")+'</title></head><body style="font-family:Arial,sans-serif;font-size:14px;max-width:700px;margin:30px auto;color:#222">';
+ h+="<h2 style='letter-spacing:.05em'>VICTORI APART — лист подписания</h2>";
+ h+="<p>Договор найма жилого помещения № "+esc(D.n||"")+"</p>";
+ h+="<p><b>Гость:</b> "+esc(D.f||"")+", тел. "+esc(D.p||"")+"</p>";
+ h+="<p><b>Хост:</b> "+esc(D.h||"")+", тел. "+esc(D.hp||"")+"</p>";
+ h+="<p><b>Объект:</b> "+esc(D.a||"")+"</p><p><b>Заезд:</b> "+fmtD(D.ci)+" • <b>Выезд:</b> "+fmtD(D.co)+" • <b>Сумма:</b> "+fmtN(D.t)+" руб. • <b>Залог:</b> "+fmtN(D.d)+" руб.</p>";
+ if(rows)h+="<p><b>Опись имущества:</b> "+inv.length+" позиций.</p>";
+ h+="<hr style='margin:16px 0'><p><b>Подписано простой электронной подписью</b> (код подтверждения по SMS; ст. 2, 6, 9 закона № 63-ФЗ; раздел 7 Договора).</p>";
+ h+="<p>Дата и время подписания: "+esc(ts)+"</p><p>Устройство: "+esc(ua)+"</p>";
+ h+="<p style='word-break:break-all'>Отпечаток документа (SHA-256): "+dh+"</p>";
+ h+="<p style='word-break:break-all'>Отпечаток кода подписания (SHA-256): "+esc(String(D.ch).toLowerCase())+"</p>";
+ h+="<p style='margin-top:20px;color:#555'>Лист сформирован браузером гостя и передаётся хосту как подтверждение подписания.</p></body></html>";
+ var blob=new Blob([h],{type:"text/html;charset=utf-8"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="Лист_подписания_"+(D.n||"VA")+".html";document.body.appendChild(a);a.click();a.remove();
+}
+})();
+</script>
+</body></html>
